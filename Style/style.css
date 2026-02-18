@@ -1,0 +1,168 @@
+:root {
+    --bg-color: #050a14;
+    --moon-bg: #0a1931;
+    --gold: #ffd700;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0a1931 0%, #050a14 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    flex-direction: column;
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+#typingText {
+    font-family: 'Cairo', 'Arial Black', sans-serif;
+    color: white;
+    font-weight: bold;
+}
+
+/* الهلال الرئيسي */
+.moon-container {
+    position: absolute;
+    top: 50px;
+    right: 60px;
+    width: 120px;
+    height: 120px;
+    background: var(--moon-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.crescent-white {
+    width: 80px;
+    height: 80px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: -15px 0 0 0 var(--moon-bg);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    transform: rotate(-15deg);
+}
+
+/* تايبينج رمضان كريم دائم */
+.typing {
+    font-size: 60px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid rgba(255,255,255,0.6);
+    background: linear-gradient(90deg, #ffffff, #ffe066, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: blink 0.7s infinite;
+    z-index: 10;
+    will-change: border-color, transform;
+}
+
+@keyframes blink {
+    0%,50%,100% { border-color: rgba(255,255,255,0.6); }
+    25%,75% { border-color: transparent; }
+}
+
+.sub {
+    font-size: 20px;
+    margin-top: 10px;
+    z-index: 10;
+    color: #cbd5e0;
+}
+
+/* الزينة والفوانيس */
+.hanging-decoration {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: swing 3.5s infinite ease-in-out alternate;
+}
+
+.line {
+    width: 1px;
+    background: rgba(255,255,255,0.2);
+}
+
+.item {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold), 0 0 15px var(--gold);
+    animation: glow 2.5s infinite alternate;
+}
+
+.star { clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.mini-moon { border-radius: 50%; box-shadow: -6px 0 0 0 var(--moon-bg); }
+
+@keyframes glow {
+    0% { box-shadow:0 0 5px var(--gold),0 0 10px var(--gold),0 0 15px var(--gold); opacity:0.6; transform:scale(0.9);}
+    50% { box-shadow:0 0 15px var(--gold),0 0 25px var(--gold),0 0 35px var(--gold); opacity:1; transform:scale(1.1);}
+    100% { box-shadow:0 0 5px var(--gold),0 0 10px var(--gold),0 0 15px var(--gold); opacity:0.6; transform:scale(0.9);}
+}
+
+@keyframes swing { from { transform: rotate(-4deg);} to { transform: rotate(4deg);} }
+
+/* توزيع الزينة */
+.pos1 { left:5%; } .pos1 .line { height:180px; }
+.pos2 { left:15%; animation-delay:0.2s; } .pos2 .line { height:220px; }
+.pos3 { left:25%; animation-delay:0.5s; } .pos3 .line { height:200px; }
+.pos4 { left:35%; animation-delay:0.8s; } .pos4 .line { height:260px; }
+.pos5 { left:50%; animation-delay:1s; } .pos5 .line { height:230px; }
+.pos6 { left:65%; animation-delay:1.3s; } .pos6 .line { height:210px; }
+.pos7 { left:75%; animation-delay:0.4s; } .pos7 .line { height:250px; }
+.pos8 { left:85%; animation-delay:0.7s; } .pos8 .line { height:200px; }
+.pos9 { left:92%; animation-delay:1.1s; } .pos9 .line { height:180px; }
+
+/* نجوم الخلفية */
+.bg-star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:#fff;
+    border-radius:50%;
+    opacity:0.6;
+    animation:twinkle 3s infinite alternate;
+}
+.star1 { top:10%; left:20%; }
+.star2 { top:30%; left:60%; animation-delay:1s; }
+.star3 { top:70%; left:40%; animation-delay:2s; }
+.star4 { top:50%; left:80%; animation-delay:0.5s; }
+
+@keyframes twinkle { from {opacity:0.2; transform:scale(1);} to {opacity:1; transform:scale(1.5);} }
+
+/* أهلة متحركة */
+.bg-crescent {
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:var(--gold);
+    border-radius:50%;
+    box-shadow:0 0 10px var(--gold),0 0 20px var(--gold),0 0 30px var(--gold);
+    opacity:0.6;
+    animation:float 25s linear infinite, glow 2.5s infinite alternate;
+}
+.crescent1 { top:80%; left:10%; animation-delay:0s; }
+.crescent2 { top:90%; left:40%; animation-delay:5s; }
+.crescent3 { top:70%; left:70%; animation-delay:10s; }
+.crescent4 { top:85%; left:55%; animation-delay:15s; }
+
+@keyframes float { from { transform:translateY(0) translateX(0);} to { transform:translateY(-600px) translateX(200px);} }
+
+/* Performance & Accessibility */
+.crescent-white, .hanging-decoration, .bg-crescent, .bg-star, .item {
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+}
